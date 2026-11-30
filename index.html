@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luise Gerber — Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .sketch-gallery {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 55px 35px;
+      margin-top: 65px;
+    }
+
+    .sketch {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .sketch:nth-child(even) {
+      margin-top: 85px;
+    }
+
+    .sketch img {
+      display: block;
+      width: 100%;
+      height: 430px;
+      object-fit: contain;
+      background: #f3f0e9;
+      padding: 18px;
+      transition: transform .35s ease;
+    }
+
+    .sketch:hover img {
+      transform: scale(1.025);
+    }
+
+    .sketch figcaption {
+      display: flex;
+      gap: 15px;
+      margin-top: 14px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .sketch figcaption span {
+      color: #999;
+    }
+
+    .visitor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 55px;
+    }
+
+    .visitor-card {
+      min-height: 230px;
+      padding: 25px;
+      border: 1px solid currentColor;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background .3s ease, transform .3s ease;
+    }
+
+    .visitor-card:hover {
+      background: #e9e5dc;
+      transform: translateY(-5px);
+    }
+
+    .visitor-card summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .visitor-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .visitor-card summary span,
+    .visitor-card summary small {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .visitor-card summary strong {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 400;
+    }
+
+    .visitor-card p {
+      margin-top: 22px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .visitor-swatch {
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .visitor-swatch i {
+      display: block;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+    }
+
+    .bold-swatches i:nth-child(1) {
+      background: #e94b35;
+    }
+
+    .bold-swatches i:nth-child(2) {
+      background: #344fc4;
+    }
+
+    .bold-swatches i:nth-child(3) {
+      background: #e8c93a;
+    }
+
+    .minimal-swatches i {
+      background: #ddd8ce;
+    }
+
+    .minimal-swatches i:nth-child(2) {
+      background: #9a968d;
+    }
+
+    .minimal-swatches i:nth-child(3) {
+      background: #292929;
+    }
+
+    .playful-swatches i:nth-child(1) {
+      background: #d7a4c7;
+    }
+
+    .playful-swatches i:nth-child(2) {
+      background: #a7c7a0;
+    }
+
+    .playful-swatches i:nth-child(3) {
+      background: #f1a66b;
+    }
+
+    .visitor-note {
+      margin-top: 35px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 45px 25px;
+      margin-top: 60px;
+    }
+
+    .experience-card {
+      min-width: 0;
+    }
+
+    .experience-image {
+      width: 100%;
+      height: 320px;
+      background: #f0eee8;
+      overflow: hidden;
+    }
+
+    .experience-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s ease;
+    }
+
+    .experience-card:hover .experience-image img {
+      transform: scale(1.035);
+    }
+
+    .experience-info {
+      padding-top: 20px;
+    }
+
+    .experience-info>span,
+    .experience-date,
+    .experience-location {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .experience-info h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 34px;
+      font-weight: 400;
+      margin: 12px 0 5px;
+    }
+
+    .experience-info p {
+      line-height: 1.6;
+    }
+
+    .experience-date {
+      margin-bottom: 15px;
+    }
+
+    .experience-location {
+      margin-top: 18px;
+    }
+
+    .education-list {
+      margin-top: 55px;
+      border-top: 1px solid currentColor;
+    }
+
+    .education-item {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 20px;
+      padding: 28px 0;
+      border-bottom: 1px solid currentColor;
+    }
+
+    .education-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+    }
+
+    .education-item div>span {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .education-item h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 30px;
+      font-weight: 400;
+      margin: 8px 0;
+    }
+
+    .education-item p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 650px) {
+
+      .sketch-gallery,
+      .visitor-grid,
+      .experience-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sketch:nth-child(even) {
+        margin-top: 0;
+      }
+
+      .sketch img {
+        height: 350px;
+      }
+
+      .visitor-card {
+        min-height: 180px;
+      }
+
+      .experience-image {
+        height: 260px;
+      }
+
+      .nav nav {
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="nav">
+    <a class="logo" href="#top">luise<span>°</span></a>
+
+    <nav>
+      <a href="#arbeiten">Arbeiten</a>
+      <a href="#notizen">Skizzen</a>
+      <a href="#visitor-lab">Dein Stil</a>
+      <a href="#praxis">Praxis</a>
+      <a href="#education">Werdegang</a>
+      <a href="#about">Über mich</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+
+    <div class="lang-wrap">
+      <span class="lang-label">LANG</span>
+      <select id="language" aria-label="Sprache wählen" title="Sprache wählen">
+        <option value="de">DE</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+        <option value="it">IT</option>
+        <option value="zh">中文</option>
+        <option value="ja">日本語</option>
+      </select>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- INTRO -->
+    <section class="intro" id="about">
+
+      <div class="intro-top">
+        <span>LUISE GERBER</span>
+        <span>PORTFOLIO · 2026</span>
+      </div>
+
+      <div class="intro-title">
+        <p class="small-overline">SELECTED CREATIVE WORK</p>
+
+        <h1>
+          PORTFOLIO.<br>
+          <i>LUISE GERBER</i>
+        </h1>
+      </div>
+
+      <div class="intro-side">
+        <p class="design-subtitle">
+          DESIGN PROCESS · VISUAL COMMUNICATION
+        </p>
+      </div>
+
+      <div class="intro-bottom">
+        <span>WEITER ENTDECKEN ↓</span>
+        <span>SELECTED WORKS / 01—12</span>
+      </div>
+
+      <div class="intro-shape"></div>
+
+    </section>
+
+    <!-- 01 / PORTFOLIO -->
+    <section class="work section" id="arbeiten">
+      <div class="section-head">
+        <div>
+          <span class="kicker">01 / PORTFOLIO</span>
+          <h2>Ausgewählte<br><i>Arbeiten.</i></h2>
+        </div>
+        <p>
+          Unterschiedliche Aufgaben, Techniken und Ideen.
+          Jedes Projekt mit seinem eigenen kleinen Charakter.
+        </p>
+      </div>
+
+      <div class="filters">
+        <button class="active" data-filter="all">Alle 12</button>
+        <button data-filter="graphic">Grafik</button>
+        <button data-filter="3d">3D & Objekt</button>
+        <button data-filter="editorial">Editorial</button>
+        <button data-filter="image">Bild & Film</button>
+        <button data-filter="process">Experimente</button>
+      </div>
+
+      <div class="projects">
+
+        <!-- 01 DÜSSELDORF -->
+        <article class="project wide" data-cat="graphic">
+          <button class="art art-city" data-id="city">
+            <div class="city-gallery">
+              <img src="images/images/Rhein.jpeg" alt="Düsseldorf – Rhein">
+              <img src="images/images/berlin.jpeg" alt="Berlin">
+              <img src="images/images/drei scheiben haus .jpeg" alt="Drei-Scheiben-Haus">
+              <img src="images/images/kunstpalast.jpeg" alt="Kunstpalast">
+              <img src="images/images/langen beide.jpeg" alt="Langen Foundation">
+            </div>
+          </button>
+
+          <div class="project-caption">
+            <div>
+              <span>ILLUSTRATOR · POSTER DESIGN</span>
+              <h3>Düsseldorf in Perspektiven</h3>
+            </div>
+            <button data-id="city" class="view">Projekt ansehen ↗</button>
+          </div>
+        </article>
+
+        <!-- 02 YAYOI KUSAMA -->
+        <article class="project" data-cat="graphic">
+          <button class="art art-kusama" data-id="kusama">
+            <img src="images/images/yayoi.jpeg" alt="Yayoi Kusama Poster">
+          </button>
+          <div class="project-caption">
+            <div>
+              <span>02 / ARTIST POSTER · ILLUSTRATOR</span>
+              <h3>Yayoi Kusama</h3>
+              <small>DOTS, PATTERNS & REPETITION</small>
+            </div>
+            <button data-id="kusama" class="view">Projekt ansehen ↗</button>
+          </div>
+        </article>
+
+        <!-- 03 KOCHBUCH -->
+        <article class="project" data-cat="editorial">
+          <button class="art art-book" data-id="book">
+            <img class="book-image" src="images/images/umschlag.jpeg" alt="Mein Kochbuch">
+          </button>
+          <div class="project-caption">
+            <div>
+              <span>EDITORIAL DESIGN · KOCHBUCH · 68 SEITEN</span>
+              <h3>Luise Gerber – The Art of Cooking</h3>
+            </div>
+            <button data-id="book" class="view">Projekt ansehen ↗</button>
+          </div>
+        </article>
+
+        <!-- 04 VASEN -->
+        <article class="project" data-cat="3d">
+          <button class="art art-vase" data-id="vase">
+            <img src="images/images/vasen .jpeg" alt="Vasenstudie – 3D-Modellierung">
+          </button>
+          <div class="project-caption">
+            <div>
+              <span>RHINO · 3D MODELLING</span>
+              <h3>Vasenstudie</h3>
+            </div>
+            <button data-id="vase" class="view">Projekt ansehen ↗</button>
+          </div>
+        </article>
+
+        <!-- 05 A WORLD IN A JAR -->
+        <article class="project wide" data-cat="image">
+          <button class="art art-jar" data-id="jar">
+            <img src="images/images/babor.jpeg" alt="A World in a Jar">
+          </button>
+          <div class="project-caption">
+            <div>
+              <span>3D · KONZEPTGESTALTUNG</span>
+              <h3>A World in a Jar</h3>
+            </div>
+            <button data-id="jar" class="view">Projekt ansehen ↗</button>
+          </div>
+        </article>
+
+        <!-- 06 WASSERSPRUDLER -->
+        <article class="project" data-cat="3d">
+          <button class="art art-soda" data-id="soda">
+            <img src="images/images/wassersprudler.jpeg" alt="Wassersprudler">
+          </button>
+          <div class="project-caption">
+            <div>
+              <span>RHINO · PRODUKTDESIGN</span>
+              <h3>Wassersprudler</h3>
+            </div>
+            <button data-id="soda" class="view">Projekt ansehen ↗</button>
+          </div>
+        </article>
+
+        <!-- 07 FORTUNA STADION -->
+        <article class="project" data-cat="3d">
+          <button class="art art-stadium" data-id="stadium">
+            <img src="images/images/fortuna.jpeg" alt="Fortuna Stadion">
+          </button>
+          <div class="project-caption">
+            <div>
+              <span>RHINO · ARCHITEKTURMODELL</span>
+              <h3>Fortuna-Stadion</h3>
+            </div>
+            <button data-id="stadium" class="view">Projekt ansehen ↗</button>
+          </div>
+        </article>
+
+        <!-- 08 TINY HOUSE -->
+        <article class="project" data-cat="3d">
+          <button class="art art-tiny" data-id="tiny">
+            <img src="images/images/tiny house.jpeg" alt="Tiny House">
+          </button>
+          <div class="project-caption">
+            <div>
+              <span>RAUMKONZEPT · 3D</span>
+              <h3>Tiny House</h3>
+            </div>
+            <button data-id="tiny" class="view">Projekt ansehen ↗</button>
+          </div>
+        </article>
+
+        <!-- 09 LOGO REDESIGN -->
+        <article class="project" data-cat="graphic">
+          <button class="art art-logo" data-id="logo">
+            <img src="images/images/logo.jpeg" alt="Logo Redesign">
+          </button>
+          <div class="project-caption">
+            <div>
+              <span>LOGO DESIGN · SCHULPROJEKT</span>
+              <h3>Logo Redesign</h3>
+            </div>
+            <button data-id="logo" class="view">Projekt ansehen ↗</button>
+          </div>
+        </article>
+
+        <!-- 10 FARBEXPERIMENTE -->
+        <article class="project" data-cat="process">
+          <button class="art art-colour" data-id="colour">
+            <div class="colour-gallery">
+              <img src="images/images/blau pink.jpeg" alt="Farbexperiment Blau und Pink">
+              <img src="images/images/grau orange .jpeg" alt="Farbexperiment Grau und Orange">
+              <img src="images/images/orange lila.jpeg" alt="Farbexperiment Orange und Lila">
+              <img src="images/images/rot grün.jpeg" alt="Farbexperiment Rot und Grün">
+              <img src="images/images/türkis grau.jpeg" alt="Farbexperiment Türkis und Grau">
+              <span>COLOUR<br><i>NOTES</i></span>
+            </div>
+          </button>
+          <div class="project-caption">
+            <div>
+              <span>FARBE · KOMPOSITION · ILLUSTRATOR</span>
+              <h3>Farbexperimente</h3>
+            </div>
+            <button data-id="colour" class="view">Projekt ansehen ↗</button>
+          </div>
+        </article>
+
+        <!-- 11 INTERIOR DESIGN -->
+        <article class="project" data-cat="interior">
+          <div class="art art-interior">
+            <div class="interior-gallery">
+              <img src="images/images/flat.jpeg" alt="Wohnung – Ansicht 1" class="interior-image">
+              <img src="images/images/flat1.jpeg" alt="Wohnung – Ansicht 2" class="interior-image">
+              <img src="images/images/flat2.jpeg" alt="Wohnung – Ansicht 3" class="interior-image">
+              <img src="images/images/flat3.jpeg" alt="Wohnung – Ansicht 4" class="interior-image">
+              <img src="images/images/flat4.jpeg" alt="Wohnung – Ansicht 5" class="interior-image">
+            </div>
+          </div>
+          <div class="project-caption">
+            <div>
+              <span>INTERIOR DESIGN · SKETCHUP</span>
+              <h3>A Place to Call Home</h3>
+            </div>
+            <button data-id="interior" class="view">Projekt ansehen ↗</button>
+          </div>
+        </article>
+
+
+        <!-- 12 BEWERBUNGSGESPRÄCH -->
+        <article class="project" data-cat="image">
+          <button class="art art-film" data-id="film">
+            <div class="film-cover">
+              <span>12 / FILM PROJECT</span>
+              <strong>WER SOLL<br>ICH SEIN?</strong>
+              <small>DAS BEWERBUNGSGESPRÄCH</small>
+            </div>
+          </button>
+
+          <div class="project-caption">
+            <div>
+              <span>FILM · KONZEPT · SCHNITT</span>
+              <h3>Wer soll ich sein? – Das Bewerbungsgespräch</h3>
+            </div>
+            <button data-id="film" class="view">
+              Projekt ansehen ↗
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 02 / ANALOGE SKIZZEN -->
+    <section class="tryout section" id="notizen">
+      <div class="section-head">
+        <div>
+          <span class="kicker">02 / SKETCHBOOK</span>
+          <h2>Ideen auf<br><i>Papier.</i></h2>
+        </div>
+        <p>
+          Nicht jede Idee beginnt am Bildschirm.
+          Hier zeige ich Zeichnungen, erste Entwürfe
+          und analoge Experimente aus meinem Skizzenbuch.
+        </p>
+      </div>
+
+      <div class="sketch-gallery">
+        <figure class="sketch">
+          <img src="images/images/viereck.jpeg" alt="Geometrische Skizze">
+          <figcaption><span>01</span> GEOMETRIC STUDY</figcaption>
+        </figure>
+
+        <figure class="sketch">
+          <img src="images/images/stillleben.jpeg" alt="Stillleben Zeichnung">
+          <figcaption><span>02</span> STILL LIFE</figcaption>
+        </figure>
+
+        <figure class="sketch">
+          <img src="images/images/einhorn.jpeg" alt="Einhorn Zeichnung">
+          <figcaption><span>03</span> CREATIVE DRAWING</figcaption>
+        </figure>
+
+        <figure class="sketch">
+          <img src="images/images/barista.jpeg" alt="Barista Zeichnung">
+          <figcaption><span>04</span> CHARACTER STUDY</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 03 / KREATIVE BESUCHER-AKTION -->
+    <section class="visitor-lab section" id="visitor-lab">
+      <div class="section-head">
+        <div>
+          <span class="kicker">03 / A LITTLE EXPERIMENT</span>
+          <h2>Was ist<br><i>dein Stil?</i></h2>
+        </div>
+        <p>
+          Jede Person sieht Gestaltung anders.
+          Wähle spontan, was dich anspricht,
+          und entdecke deine kreative Seite.
+        </p>
+      </div>
+
+      <div class="visitor-grid">
+
+        <details class="visitor-card">
+          <summary>
+            <span>01 / BOLD</span>
+            <strong>Mutig.</strong>
+            <small>Farbe, Kontrast und große Formen ↗</small>
+          </summary>
+          <p>
+            Du magst starke Farben, klare Statements
+            und Designs, die sofort auffallen.
+          </p>
+          <div class="visitor-swatch bold-swatches">
+            <i></i><i></i><i></i>
+          </div>
+        </details>
+
+        <details class="visitor-card">
+          <summary>
+            <span>02 / MINIMAL</span>
+            <strong>Reduziert.</strong>
+            <small>Ruhe, Ordnung und Details ↗</small>
+          </summary>
+          <p>
+            Du magst klare Linien, ausgewählte Details
+            und Designs, die Raum zum Wirken lassen.
+          </p>
+          <div class="visitor-swatch minimal-swatches">
+            <i></i><i></i><i></i>
+          </div>
+        </details>
+
+        <details class="visitor-card">
+          <summary>
+            <span>03 / PLAYFUL</span>
+            <strong>Verspielt.</strong>
+            <small>Experimente und neue Perspektiven ↗</small>
+          </summary>
+          <p>
+            Du probierst gern Neues aus, kombinierst
+            Unerwartetes und hast Spaß am Experimentieren.
+          </p>
+          <div class="visitor-swatch playful-swatches">
+            <i></i><i></i><i></i>
+          </div>
+        </details>
+
+      </div>
+
+      <p class="visitor-note">THERE IS NO WRONG WAY TO CREATE.</p>
+    </section>
+
+    <!-- 04 / PRAKTISCHE ERFAHRUNGEN -->
+    <section class="experience section" id="praxis">
+      <div class="section-head">
+        <div>
+          <span class="kicker">04 / EXPERIENCE</span>
+          <h2>Einblicke in<br><i>die Praxis.</i></h2>
+        </div>
+        <p>
+          Neue Arbeitsbereiche kennenlernen, praktische Erfahrungen
+          sammeln und Gestaltung auch außerhalb des Schulalltags erleben.
+        </p>
+      </div>
+
+      <div class="experience-grid">
+
+        <!-- ENGELS ARCHITEKTUR -->
+        <article class="experience-card">
+          <div class="experience-image">
+            <img src="images/images/praktikum.jpeg" alt="Einblicke in mein Praktikum">
+          </div>
+
+          <div class="experience-info">
+            <span>ARCHITEKTUR · SEMPER BERUFSKOLLEG</span>
+            <h3>Engels Architektur</h3>
+            <p class="experience-date">22.06.2026 – 17.07.2026</p>
+            <p>
+              Praktikum im Bereich Architektur im Rahmen meiner
+              Ausbildung am Semper Berufskolleg. Einblicke in
+              Arbeitsabläufe und kreative Planungsprozesse.
+            </p>
+            <div class="tags">
+              <span>ARCHITEKTUR</span>
+              <span>GESTALTUNG</span>
+              <span>PLANUNG</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MAX MARA -->
+        <article class="experience-card">
+          <div class="experience-image">
+            <img src="images/images/max.jpeg" alt="Praktikum bei Max Mara">
+          </div>
+
+          <div class="experience-info">
+            <span>FASHION · VISUAL MERCHANDISING · SEMPER BERUFSKOLLEG</span>
+            <h3>Max Mara</h3>
+            <p class="experience-date">16.06.2025 – 10.07.2025</p>
+            <p>
+              Praktikum im Visual Merchandising mit Einblicken
+              in die visuelle Präsentation von Mode, Schaufenster,
+              Mannequins und Warenpräsentation.
+            </p>
+            <div class="tags">
+              <span>WINDOW DISPLAY</span>
+              <span>STYLING</span>
+              <span>PRODUCT PRESENTATION</span>
+            </div>
+            <p class="experience-location">
+              DÜSSELDORF · MÜNCHEN · KÖLN · HAMBURG
+            </p>
+          </div>
+        </article>
+
+        <!-- KINDERGARTEN -->
+        <article class="experience-card">
+          <div class="experience-image">
+            <img src="images/images/kita .jpeg" alt="Praktikum im Kindergarten">
+          </div>
+
+          <div class="experience-info">
+            <span>SOZIALES · REALSCHULE</span>
+            <h3>Kindergarten</h3>
+            <p class="experience-date">Praktikum · 2022</p>
+            <p>
+              Einblicke in den pädagogischen Alltag und erste
+              praktische Erfahrungen in der Betreuung und
+              im Umgang mit Kindern.
+            </p>
+            <div class="tags">
+              <span>TEAMWORK</span>
+              <span>KOMMUNIKATION</span>
+              <span>VERANTWORTUNG</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 05 / SCHULISCHER WERDEGANG -->
+    <section class="education section" id="education">
+      <div class="section-head">
+        <div>
+          <span class="kicker">05 / EDUCATION</span>
+          <h2>Mein bisheriger<br><i>Weg.</i></h2>
+        </div>
+        <p>
+          Meine schulischen Stationen und die Grundlagen
+          für meinen weiteren Weg in Gestaltung und Kreativität.
+        </p>
+      </div>
+
+      <div class="education-list">
+
+        <article class="education-item">
+          <span class="education-number">01</span>
+          <div>
+            <span>GRUNDSCHULE · 5 JAHRE</span>
+            <h3>Hanna-Zürndorfer-Grundschule</h3>
+            <p>Meine Grundschulzeit.</p>
+          </div>
+        </article>
+
+        <article class="education-item">
+          <span class="education-number">02</span>
+          <div>
+            <span>ABSCHLUSS 2024</span>
+            <h3>Georg-Schulhoff-Realschule</h3>
+            <p>Düsseldorf · Realschulabschluss</p>
+          </div>
+        </article>
+
+        <article class="education-item">
+          <span class="education-number">03</span>
+          <div>
+            <span>SEMPER BERUFSKOLLEG · SEIT 2024</span>
+            <h3>Gestaltungstechnische Ausbildung</h3>
+            <p>
+              Gestaltungstechnische Assistentin (GTA)
+              und Fachabitur – voraussichtlicher Abschluss 2027.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 06 / ABOUT -->
+    <section class="about section" id="about">
+      <div class="about-top">
+        <span class="kicker">06 / ABOUT</span>
+        <span>LUISE GERBER — 2026</span>
+      </div>
+
+      <div class="about-grid">
+        <h2>Hi, ich bin<br><i>Luise.</i></h2>
+
+        <div class="about-copy">
+          <p class="about-lead">
+            Ich mag Ideen, die sich entwickeln dürfen —
+            und Gestaltung, die nicht alles zu ernst nimmt.
+          </p>
+
+          <p>
+            Ich interessiere mich für Grafikdesign,
+            visuelle Kommunikation, Fotografie, Raum
+            und Produktgestaltung. In meinen Arbeiten
+            probiere ich gern unterschiedliche Techniken
+            aus und verbinde digitale Gestaltung mit
+            eigenen Ideen und Beobachtungen.
+          </p>
+
+          <p>
+            Dieses Portfolio wächst mit mir. Es zeigt
+            nicht nur fertige Ergebnisse, sondern auch
+            meine Neugier auf neue Themen und Arbeitsweisen.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-bottom">
+        <span>DÜSSELDORF, DEUTSCHLAND</span>
+        <span>IMMER AUF IDEENSUCHE</span>
+        <span>© LUISE GERBER</span>
+      </div>
+    </section>
+
+    <!-- 07 / KONTAKT -->
+    <section class="contact section" id="kontakt">
+      <div>
+        <span class="kicker">07 / SAY HELLO</span>
+        <h2>Lass uns<br><i>sprechen.</i></h2>
+      </div>
+
+      <div class="contact-right">
+        <p>
+          Du möchtest mehr über ein Projekt erfahren
+          oder noch mehr von mir und meinen Projekten sehen?
+          Schreib mir gerne eine E-Mail.
+        </p>
+
+        <a href="mailto:luisegerber4@gmail.com" class="mail">
+          luisegerber4@gmail.com ↗
+        </a>
+
+        <p class="contact-small">
+          Für Anfragen, Austausch und weitere Projektinformationen.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <a class="logo" href="#top">luise<span>°</span></a>
+    <span>PORTFOLIO · 2026/27</span>
+    <a href="#top">ZURÜCK NACH OBEN ↑</a>
+  </footer>
+
+  <!-- PROJEKT-DETAILFENSTER -->
+  <dialog id="detail">
+    <button class="close" aria-label="Close">×</button>
+    <div class="detail-art" id="detailArt"></div>
+    <div class="detail-info">
+      <span class="kicker" id="detailKicker"></span>
+      <h2 id="detailTitle"></h2>
+      <p id="detailDescription"></p>
+      <small id="detailTools"></small>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

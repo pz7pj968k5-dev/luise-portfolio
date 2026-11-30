@@ -1,0 +1,2195 @@
+* {
+  box-sizing: border-box
+}
+
+:root {
+  --paper: #f3ecdf;
+  --ink: #27221f;
+  --pink: #f19ab7;
+  --red: #e95b3d;
+  --blue: #3657d6;
+  --lime: #c9d84c;
+  --apricot: #e9b66f;
+  --lilac: #c7b6df;
+  --line: #cfc4b5
+}
+
+html {
+  scroll-behavior: smooth
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 15px
+}
+
+.nav {
+  height: 75px;
+  padding: 0 6vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: rgba(243, 236, 223, .94);
+  backdrop-filter: blur(10px);
+  z-index: 10
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  color: var(--ink);
+  text-decoration: none
+}
+
+.logo span {
+  color: var(--red)
+}
+
+nav {
+  display: flex;
+  gap: 32px
+}
+
+nav a {
+  color: var(--ink);
+  font: 11px "DM Mono", monospace;
+  text-decoration: none
+}
+
+nav a:hover {
+  color: var(--red)
+}
+
+.lang-wrap {
+  display: flex;
+  gap: 7px;
+  align-items: center
+}
+
+.lang-label {
+  font: 9px "DM Mono";
+  color: #82766c
+}
+
+.lang-wrap select {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 11px "DM Mono";
+  cursor: pointer
+}
+
+.intro {
+  min-height: 630px;
+  padding: 28px 8vw 25px;
+  background: var(--pink);
+  position: relative;
+  overflow: hidden
+}
+
+.intro-top,
+.intro-bottom {
+  display: flex;
+  justify-content: space-between;
+  font: 9px "DM Mono";
+  letter-spacing: .1em;
+  position: relative;
+  z-index: 2
+}
+
+.intro-title {
+  position: relative;
+  z-index: 2;
+  margin: 105px 0 70px;
+  display: grid;
+  grid-template-columns: 1fr 230px;
+  align-items: end
+}
+
+.small-overline {
+  font: 10px "DM Mono";
+  letter-spacing: .15em;
+  margin: 0 0 18px
+}
+
+.intro h1 {
+  font-size: clamp(85px, 13vw, 175px);
+  font-weight: 500;
+  letter-spacing: -.09em;
+  line-height: .75;
+  margin: 0;
+  grid-column: 1;
+  grid-row: 2
+}
+
+.intro h1 i {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  color: var(--blue);
+  letter-spacing: -.06em
+}
+
+.intro-side {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  max-width: 210px;
+  position: relative;
+  padding-bottom: 7px
+}
+
+.intro-side p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin-top: 40px
+}
+
+.scribble {
+  font: italic 21px "Instrument Serif", serif;
+  color: var(--red);
+  display: block;
+  transform: rotate(-8deg)
+}
+
+.intro-bottom {
+  padding-top: 15px;
+  border-top: 1px solid rgba(39, 34, 31, .35)
+}
+
+.intro-shape {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border: 1px solid rgba(39, 34, 31, .25);
+  border-radius: 50%;
+  right: -100px;
+  top: 90px
+}
+
+.section {
+  padding: 105px 8vw
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 50px
+}
+
+.kicker {
+  font: 9px "DM Mono";
+  letter-spacing: .15em;
+  color: #786b61
+}
+
+.section-head h2,
+.about h2,
+.contact h2 {
+  font-size: clamp(58px, 8vw, 105px);
+  line-height: .88;
+  letter-spacing: -.075em;
+  font-weight: 500;
+  margin: 18px 0 0
+}
+
+.section-head h2 i,
+.about h2 i,
+.contact h2 i {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  color: var(--red)
+}
+
+.section-head>p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #74695f;
+  margin-bottom: 5px
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 15px;
+  margin-bottom: 28px
+}
+
+.filters button,
+.type-choice {
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 30px;
+  padding: 9px 14px;
+  font: 9px "DM Mono";
+  color: var(--ink);
+  cursor: pointer
+}
+
+.filters button.active,
+.filters button:hover,
+.type-choice.selected {
+  background: var(--ink);
+  color: var(--paper)
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 25px
+}
+
+.project[hidden] {
+  display: none
+}
+
+.project.wide {
+  grid-column: span 2
+}
+
+.art {
+  width: 100%;
+  height: 340px;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  transition: filter .2s, transform .2s
+}
+
+.art:hover {
+  filter: saturate(1.08);
+  transform: translateY(-3px)
+}
+
+.art-index {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  font: 9px "DM Mono";
+  letter-spacing: .1em;
+  z-index: 3
+}
+
+.art small {
+  position: absolute;
+  bottom: 17px;
+  left: 20px;
+  font: 8px "DM Mono";
+  letter-spacing: .12em;
+  z-index: 3
+}
+
+.art-city {
+  background: #3657d6;
+  color: #f3ecdf
+}
+
+.art-city b {
+  position: absolute;
+  left: 8%;
+  top: 22%;
+  font-size: clamp(52px, 8vw, 105px);
+  font-weight: 500;
+  line-height: .78;
+  letter-spacing: -.08em;
+  z-index: 2
+}
+
+.art-city b i {
+  font-family: "Instrument Serif";
+  font-weight: 400;
+  color: var(--lime)
+}
+
+.city-lines {
+  position: absolute;
+  right: 8%;
+  top: 9%;
+  width: 42%;
+  height: 82%;
+  border: 1px solid #f3ecdf88;
+  border-radius: 50%;
+  transform: rotate(25deg)
+}
+
+.city-lines:before,
+.city-lines:after {
+  content: "";
+  position: absolute;
+  inset: 15% 25%;
+  border: 1px solid #f3ecdf88;
+  border-radius: 50%;
+  transform: rotate(45deg)
+}
+
+.city-lines:after {
+  inset: 30% 4%;
+  transform: rotate(-20deg)
+}
+
+.art-kusama {
+  background: #e9b66f
+}
+
+.art-kusama b {
+  position: absolute;
+  left: 8%;
+  top: 28%;
+  font-size: clamp(45px, 6vw, 80px);
+  font-weight: 500;
+  line-height: .82;
+  letter-spacing: -.08em;
+  z-index: 2
+}
+
+.art-kusama b i {
+  font-family: "Instrument Serif";
+  color: var(--red);
+  font-weight: 400
+}
+
+.kusama-dots {
+  position: absolute;
+  right: 6%;
+  top: 8%;
+  width: 48%;
+  height: 80%;
+  background: radial-gradient(circle, #e95b3d 0 9px, transparent 10px) 0 0/40px 40px;
+  transform: rotate(9deg)
+}
+
+.art-kusama small {
+  color: var(--ink)
+}
+
+.art-book {
+  background: #d9c5ad;
+  display: grid;
+  place-items: center
+}
+
+.book {
+  width: 43%;
+  height: 83%;
+  background: #283d72;
+  color: #f3ecdf;
+  box-shadow: 12px 10px 0 #907b65;
+  transform: rotate(-3deg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between
+}
+
+.book span,
+.book small {
+  font: 8px "DM Mono";
+  letter-spacing: .12em
+}
+
+.book b {
+  font-size: clamp(28px, 4.6vw, 57px);
+  line-height: .84;
+  letter-spacing: -.08em;
+  font-weight: 500
+}
+
+.book b i {
+  font-family: "Instrument Serif";
+  color: var(--pink)
+}
+
+.book-note {
+  position: absolute;
+  right: 5%;
+  bottom: 18%;
+  font: italic 17px/1.25 "Instrument Serif";
+  transform: rotate(6deg)
+}
+
+.art-vase {
+  background: #c7b6df
+}
+
+.vase {
+  .art-vase {
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .art-vase img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain !important;
+    object-position: center;
+    display: block;
+  }
+}
+
+.v1 {
+  left: 25%
+}
+
+.v2 {
+  left: 57%;
+  height: 49%;
+  width: 20%;
+  background: linear-gradient(90deg, #a65d4c, #f1ae82, #9f5f58);
+  transform: rotate(8deg)
+}
+
+.art-soda {
+  background: #c9d84c
+}
+
+.soda-machine {
+  position: absolute;
+  left: 42%;
+  top: 18%;
+  width: 20%;
+  height: 67%
+}
+
+.soda-top {
+  height: 13%;
+  width: 32%;
+  background: #e9ecdf;
+  margin: auto;
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0
+}
+
+.soda-body {
+  height: 78%;
+  background: linear-gradient(90deg, #b6c2bd, #f3eee2 45%, #a9b8b2);
+  border: 2px solid var(--ink);
+  border-radius: 25px 25px 17px 17px;
+  position: relative
+}
+
+.soda-body i {
+  position: absolute;
+  top: 15%;
+  left: 38%;
+  width: 24%;
+  height: 8%;
+  border-radius: 50%;
+  background: var(--red)
+}
+
+.soda-body b {
+  position: absolute;
+  bottom: 13%;
+  left: 38%;
+  width: 24%;
+  height: 35%;
+  border: 2px solid #6c7771;
+  border-radius: 5px
+}
+
+.soda-base {
+  height: 9%;
+  background: #4d5650;
+  border-radius: 0 0 10px 10px
+}
+
+.art-stadium {
+  background: #edb1a1
+}
+
+.stadium {
+  position: absolute;
+  left: 15%;
+  top: 24%;
+  width: 70%;
+  height: 53%;
+}
+
+.stadium-roof {
+  position: absolute;
+  inset: 0 0 30%;
+  border: 12px solid #f3ecdf;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0;
+  transform: perspective(200px) rotateX(12deg)
+}
+
+.stadium-bowl {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 0;
+  height: 65%;
+  background: repeating-linear-gradient(0deg, #3657d6 0 7px, #f3ecdf 7px 12px);
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%)
+}
+
+.stadium-field {
+  position: absolute;
+  left: 28%;
+  right: 28%;
+  bottom: 0;
+  height: 25%;
+  background: #8fa66a;
+  border: 2px solid var(--ink)
+}
+
+.art-tiny {
+  background: #e9b66f
+}
+
+.tiny-house {
+  position: absolute;
+  left: 18%;
+  bottom: 15%;
+  width: 64%;
+  height: 48%
+}
+
+.tiny-roof {
+  position: absolute;
+  top: -38%;
+  left: -4%;
+  width: 108%;
+  height: 65%;
+  background: #e95b3d;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%)
+}
+
+.tiny-body {
+  height: 100%;
+  background: #f3ecdf;
+  border: 2px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-around
+}
+
+.tiny-body i {
+  height: 45%;
+  width: 18%;
+  background: #3657d6;
+  border: 1px solid var(--ink)
+}
+
+.tiny-body b {
+  position: absolute;
+  bottom: 0;
+  height: 63%;
+  width: 18%;
+  background: #c7b6df;
+  border: 1px solid var(--ink)
+}
+
+.art-tiny strong {
+  position: absolute;
+  right: 20px;
+  top: 18px;
+  font: italic 26px "Instrument Serif"
+}
+
+.art-logo {
+  background: #eee5d7
+}
+
+.logo-drawing {
+  position: absolute;
+  left: 13%;
+  top: 24%;
+  font: 100px "Instrument Serif";
+  color: #3657d6
+}
+
+.logo-drawing span {
+  color: #e95b3d
+}
+
+.art-logo>b {
+  position: absolute;
+  right: 12%;
+  top: 37%;
+  font-size: 24px;
+  line-height: .9;
+  letter-spacing: -1px
+}
+
+.art-colour {
+  background: #f0a3b8
+}
+
+.colour-swatch {
+  position: absolute;
+  width: 42%;
+  height: 48%;
+  transform: rotate(-12deg)
+}
+
+.sw1 {
+  background: #3657d6;
+  left: 8%;
+  top: 10%
+}
+
+.sw2 {
+  background: #e95b3d;
+  left: 35%;
+  top: 25%;
+  transform: rotate(9deg)
+}
+
+.sw3 {
+  background: #c9d84c;
+  left: 54%;
+  top: 44%;
+  transform: rotate(-4deg)
+}
+
+.art-colour>span {
+  position: absolute;
+  z-index: 2;
+  left: 12%;
+  top: 14%;
+  font-size: 47px;
+  line-height: .8;
+  letter-spacing: -3px;
+  color: #f3ecdf
+}
+
+.art-colour>span i {
+  font-family: "Instrument Serif";
+  font-weight: 400
+}
+
+.art-analog {
+  background: #d7c4a9
+}
+
+.paper-sketch {
+  position: absolute;
+  left: 15%;
+  top: 15%;
+  width: 36%;
+  height: 68%;
+  background: #f5eee1;
+  box-shadow: 5px 6px 0 #a18c72;
+  transform: rotate(-7deg);
+  padding: 25px
+}
+
+.paper-sketch span {
+  font-size: 65px;
+  color: #e95b3d
+}
+
+.paper-sketch i {
+  font: italic 24px "Instrument Serif"
+}
+
+.paper-sketch b {
+  position: absolute;
+  right: 15px;
+  bottom: 10px;
+  font: 10px "DM Mono"
+}
+
+.digital-shape {
+  position: absolute;
+  right: 13%;
+  top: 24%;
+  width: 33%;
+  height: 53%;
+  background: #3657d6;
+  clip-path: polygon(50% 0, 100% 20%, 82% 100%, 8% 82%, 0 30%);
+  transform: rotate(14deg)
+}
+
+.art-type {
+  background: #292522;
+  color: #f3ecdf
+}
+
+.art-type>b {
+  position: absolute;
+  left: 13%;
+  top: 17%;
+  font: clamp(70px, 9vw, 120px)/.68 "Instrument Serif";
+  letter-spacing: -8px
+}
+
+.art-type>b i {
+  color: #f19ab7
+}
+
+.art-type small {
+  color: #f3ecdf
+}
+
+.art-photo {
+  background: #c2d0cc
+}
+
+.photo-frame {
+  position: absolute;
+  left: 27%;
+  top: 10%;
+  width: 46%;
+  height: 78%;
+  background: #f1d8b2;
+  overflow: hidden;
+  transform: rotate(3deg);
+  border: 10px solid #f3ecdf;
+  box-shadow: 5px 8px 0 #7e8b86
+}
+
+.photo-sun {
+  position: absolute;
+  right: 15%;
+  top: 15%;
+  width: 35%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e95b3d
+}
+
+.photo-horizon {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 45%;
+  background: linear-gradient(150deg, #3657d6 0 40%, #839c86 41%);
+  clip-path: polygon(0 40%, 35% 0, 60% 30%, 100% 8%, 100% 100%, 0 100%)
+}
+
+.art-film {
+  background: #292522;
+  color: #f3ecdf
+}
+
+.art-film .rec {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font: 9px "DM Mono";
+  color: #e95b3d
+}
+
+.art-film>b {
+  position: absolute;
+  left: 10%;
+  top: 30%;
+  font-size: clamp(55px, 8vw, 92px);
+  line-height: .78;
+  letter-spacing: -6px;
+  font-weight: 500
+}
+
+.art-film small {
+  color: #f3ecdf
+}
+
+.art-visual {
+  background: #e6d6c6
+}
+
+.visual-shape {
+  position: absolute;
+  right: 13%;
+  top: 13%;
+  font: 120px "Instrument Serif";
+  color: #e95b3d;
+  transform: rotate(9deg)
+}
+
+.visual-shape span {
+  color: #3657d6
+}
+
+.art-visual>b {
+  position: absolute;
+  left: 10%;
+  top: 36%;
+  font-size: clamp(35px, 5vw, 60px);
+  line-height: .82;
+  letter-spacing: -3px
+}
+
+.project-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  padding-top: 12px
+}
+
+.project-caption span {
+  font: 8px "DM Mono";
+  letter-spacing: .1em;
+  color: #796e64
+}
+
+.project-caption h3 {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 5px 0;
+  letter-spacing: -.5px
+}
+
+.view {
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: none;
+  padding: 4px 0;
+  font: 9px "DM Mono";
+  cursor: pointer;
+  white-space: nowrap
+}
+
+.view:hover {
+  color: var(--red);
+  border-color: var(--red)
+}
+
+.internships {
+  background: #e9b66f
+}
+
+.intern-card {
+  display: grid;
+  grid-template-columns: 170px 1fr 100px;
+  gap: 35px;
+  border-top: 1px solid #8f7558;
+  border-bottom: 1px solid #8f7558;
+  padding: 30px 0;
+  align-items: start
+}
+
+.intern-date {
+  font: 10px "DM Mono";
+  padding-top: 5px
+}
+
+.intern-main>span {
+  font: 9px "DM Mono";
+  letter-spacing: .1em
+}
+
+.intern-main h3 {
+  font: 52px "Instrument Serif";
+  font-weight: 400;
+  margin: 8px 0
+}
+
+.intern-main p {
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 540px
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px
+}
+
+.tags span {
+  font: 8px "DM Mono";
+  border: 1px solid #8f7558;
+  border-radius: 20px;
+  padding: 7px 10px
+}
+
+.intern-mark {
+  width: 76px;
+  height: 76px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font: 22px "Instrument Serif";
+  transform: rotate(12deg)
+}
+
+.intern-note {
+  font: italic 16px "Instrument Serif";
+  margin-top: 20px
+}
+
+.tryout {
+  background: #c7b6df
+}
+
+.playground {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 55px;
+  align-items: center
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px
+}
+
+.controls label {
+  font: 9px "DM Mono";
+  letter-spacing: .1em;
+  margin-top: 10px
+}
+
+.controls input {
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid #887a9b;
+  background: transparent;
+  font: 16px "Instrument Serif";
+  outline: none;
+  color: var(--ink)
+}
+
+.swatches {
+  display: flex;
+  gap: 9px
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sw);
+  border: 2px solid transparent;
+  cursor: pointer
+}
+
+.swatch.selected {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px
+}
+
+.type-buttons {
+  display: flex;
+  gap: 7px
+}
+
+.type-choice {
+  border-color: #887a9b
+}
+
+.tiny-help {
+  font: 10px/1.6 "DM Mono";
+  color: #5c5269
+}
+
+.poster-preview {
+  min-height: 360px;
+  background: #f19ab7;
+  padding: 22px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s
+}
+
+.poster-preview>span,
+.poster-preview>small {
+  position: absolute;
+  left: 22px;
+  font: 8px "DM Mono";
+  letter-spacing: .1em
+}
+
+.poster-preview>span {
+  top: 20px
+}
+
+.poster-preview>small {
+  bottom: 20px
+}
+
+.poster-preview strong {
+  font-size: clamp(45px, 7vw, 95px);
+  font-weight: 700;
+  letter-spacing: -.08em;
+  line-height: .83;
+  text-align: center;
+  max-width: 90%;
+  overflow-wrap: anywhere
+}
+
+.poster-preview.serif strong {
+  font-family: "Instrument Serif";
+  font-weight: 400;
+  letter-spacing: -.04em
+}
+
+.poster-preview>i {
+  position: absolute;
+  right: 24px;
+  top: 20px;
+  font-size: 30px;
+  font-style: normal
+}
+
+.about {
+  background: #d9d0e7
+}
+
+.about-top,
+.about-bottom {
+  display: flex;
+  justify-content: space-between;
+  font: 9px "DM Mono";
+  letter-spacing: .1em
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10%;
+  padding: 70px 0 85px
+}
+
+.about h2 {
+  font-size: clamp(80px, 12vw, 150px);
+  margin: 0
+}
+
+.about h2 i {
+  color: #3657d6
+}
+
+.about-copy {
+  max-width: 460px
+}
+
+.about-copy p {
+  font-size: 13px;
+  line-height: 1.8
+}
+
+.about-copy .about-lead {
+  font: italic 25px/1.25 "Instrument Serif";
+  margin-top: 0
+}
+
+.about-bottom {
+  border-top: 1px solid #a89bb8;
+  padding-top: 15px
+}
+
+.contact {
+  background: #27221f;
+  color: #f3ecdf;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10%;
+  align-items: end
+}
+
+.contact .kicker {
+  color: #b9aa9c
+}
+
+.contact h2 {
+  font-size: clamp(70px, 10vw, 125px)
+}
+
+.contact h2 i {
+  color: #f19ab7
+}
+
+.contact-right p {
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 440px
+}
+
+.mail {
+  display: inline-block;
+  color: #f19ab7;
+  text-decoration: none;
+  font: 12px "DM Mono";
+  border-bottom: 1px solid #f19ab7;
+  padding-bottom: 8px;
+  margin-top: 12px
+}
+
+.contact-right .contact-small {
+  font: 9px "DM Mono";
+  color: #b9aa9c;
+  margin-top: 25px
+}
+
+footer {
+  padding: 25px 8vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between
+}
+
+footer span,
+footer>a:last-child {
+  font: 9px "DM Mono";
+  letter-spacing: .1em;
+  color: var(--ink);
+  text-decoration: none
+}
+
+dialog {
+  width: min(900px, calc(100% - 28px));
+  max-height: 90vh;
+  overflow: auto;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 20px 90px #0005
+}
+
+dialog::backdrop {
+  background: #171310bb;
+  backdrop-filter: blur(4px)
+}
+
+.close {
+  position: sticky;
+  float: right;
+  top: 10px;
+  margin: 12px 15px -50px 0;
+  z-index: 3;
+  border: 0;
+  background: #f3ecdf;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 26px;
+  cursor: pointer
+}
+
+.detail-art {
+  min-height: 450px;
+  height: auto;
+  position: relative;
+  overflow: visible;
+}
+
+.detail-art iframe {
+  display: block;
+  width: 100%;
+  height: 450px;
+  border: 0;
+  border-radius: 12px;
+  position: relative;
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.detail-art .art {
+  height: 100%;
+  cursor: default;
+}
+
+.detail-info {
+  padding: 30px 6% 35px
+}
+
+.detail-info h2 {
+  font: clamp(38px, 6vw, 62px) "Instrument Serif";
+  font-weight: 400;
+  margin: 8px 0
+}
+
+.detail-info p {
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 680px
+}
+
+.detail-info small {
+  font: 9px "DM Mono";
+  letter-spacing: .1em;
+  color: #796e64
+}
+
+@media(max-width:720px) {
+  .nav {
+    height: 64px;
+    padding: 0 5vw
+  }
+
+  nav {
+    gap: 12px
+  }
+
+  nav a {
+    font-size: 8px
+  }
+
+  .logo {
+    font-size: 23px
+  }
+
+  .intro {
+    padding: 22px 6vw;
+    min-height: 600px
+  }
+
+  .intro-title {
+    display: block;
+    margin: 100px 0 70px
+  }
+
+  .intro h1 {
+    font-size: clamp(82px, 19vw, 130px)
+  }
+
+  .intro-side {
+    margin: 35px 0 0 40%;
+    max-width: 180px
+  }
+
+  .section {
+    padding: 75px 6vw
+  }
+
+  .section-head {
+    display: block
+  }
+
+  .section-head>p {
+    margin-top: 22px
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+    gap: 38px
+  }
+
+  .project.wide {
+    grid-column: auto
+  }
+
+  .art {
+    height: 300px
+  }
+
+  .art-city b {
+    font-size: 17vw
+  }
+
+  .art-kusama b {
+    font-size: 15vw
+  }
+
+  .art-colour>span {
+    font-size: 42px
+  }
+
+  .intern-card {
+    grid-template-columns: 1fr;
+    gap: 10px
+  }
+
+  .intern-mark {
+    display: none
+  }
+
+  .intern-main h3 {
+    font-size: 45px
+  }
+
+  .playground {
+    grid-template-columns: 1fr;
+    gap: 30px
+  }
+
+  .poster-preview {
+    min-height: 300px
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 45px 0 55px
+  }
+
+  .about h2 {
+    font-size: 100px
+  }
+
+  .about-bottom {
+    gap: 10px;
+    flex-wrap: wrap
+  }
+
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 30px
+  }
+
+  footer {
+    padding: 25px 6vw;
+    gap: 12px;
+    flex-wrap: wrap
+  }
+
+  .detail-art {
+    height: 300px
+  }
+
+  .detail-info {
+    padding: 25px
+  }
+
+  .lang-label {
+    display: none
+  }
+}
+
+.book-image {
+  width: 75%;
+  height: 90%;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.art-city img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+.art-city {
+  padding: 20px;
+  background: #e8e5df;
+}
+
+.city-gallery {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.city-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-width: 0;
+  min-height: 0;
+  background: white;
+}
+
+.city-gallery button {
+  border: none;
+  padding: 0;
+  background: white;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.city-gallery button img {
+  transition: transform 0.3s ease;
+}
+
+.city-gallery button:hover img {
+  transform: scale(1.05);
+}
+
+.city-gallery {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  overflow: hidden;
+}
+
+.city-gallery button {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  background: white;
+}
+
+.city-gallery button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.art-city {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.city-gallery {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.city-gallery img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  background: white;
+}
+
+.poster-viewer {
+  position: fixed;
+  width: 85vw;
+  height: 85vh;
+  max-width: 1100px;
+  max-height: 900px;
+  padding: 35px;
+  border: none;
+  background: #f5f0e7;
+  border-radius: 8px;
+}
+
+.poster-viewer::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.poster-viewer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.poster-close {
+  position: absolute;
+  top: 8px;
+  right: 15px;
+  border: none;
+  background: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.poster-detail-image {
+  width: 100%;
+  height: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
+
+.city-gallery img {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.city-gallery img:hover {
+  transform: scale(1.04);
+}
+
+.poster-detail-image {
+  width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+}
+
+.art-kusama {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.art-kusama img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.art-kusama {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.art-kusama img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.art-kusama {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.art-kusama img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.art-kusama .art-index,
+.art-kusama b,
+.art-kusama small,
+.art-kusama .kusama-dots {
+  display: none;
+}
+
+<button class="art art-vase" data-id="vase"><img src="images/images/vasen .jpeg" alt="Vasenstudie – 3D-Modellierung"></button>.art-vase {
+  width: 100%;
+  height: 100%;
+  padding: 15px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-vase img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-jar {
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-jar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-soda {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-soda img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-soda {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-soda img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-soda {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-soda img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-soda {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-soda img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-soda {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-soda img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-soda {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-soda img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-soda {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-soda img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-soda {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-soda img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-soda {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-soda img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-soda {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-soda img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-soda {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-soda img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-soda {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-soda img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-stadium {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-stadium img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-tiny {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-tiny img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.art-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+
+.art-colour {
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.colour-gallery {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.colour-gallery img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  display: block;
+  background: white;
+}
+
+.art-colour {
+  position: relative;
+}
+
+.colour-heading {
+  position: absolute;
+  top: 12px;
+  left: 18px;
+  z-index: 3;
+  font-size: 22px;
+  font-weight: bold;
+  color: #222;
+  pointer-events: none;
+}
+
+.colour-subtitle {
+  position: absolute;
+  bottom: 12px;
+  left: 18px;
+  z-index: 3;
+  color: #222;
+  pointer-events: none;
+}
+
+.art-film {
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-film img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.art-film {
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-film img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+/* Wohnung – Interior Design */
+.art-interior {
+  width: 100%;
+  height: 340px;
+  padding: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #e8e5df;
+}
+
+.interior-gallery {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 6px;
+  overflow: hidden;
+}
+
+.interior-gallery img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  display: block;
+  background: white;
+  cursor: pointer;
+}
+
+.interior-gallery img:first-child {
+  grid-row: span 2;
+}
+
+/* =================================
+   NEW PORTFOLIO INTRO
+================================= */
+
+.intro {
+  position: relative;
+  min-height: 85vh;
+  padding: 35px 6%;
+  background: #f3f0e9;
+  color: #171717;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.intro-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.intro-title {
+  position: relative;
+  z-index: 3;
+  margin-top: 100px;
+  margin-bottom: 20px;
+}
+
+.intro-title .small-overline {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.intro-title h1 {
+  position: relative;
+  z-index: 3;
+  font-size: clamp(65px, 11vw, 165px);
+  line-height: 0.83;
+  font-weight: 900;
+  letter-spacing: -0.085em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.intro-title h1 i {
+  font-style: normal;
+  -webkit-text-stroke: 1.5px #171717;
+  color: transparent;
+}
+
+.intro-side {
+  position: relative;
+  z-index: 3;
+  margin-top: 25px;
+}
+
+.intro-side .design-subtitle {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.intro-bottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 100px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Colourful abstract background */
+
+.intro-shape {
+  position: absolute;
+  z-index: 1;
+  width: 440px;
+  height: 440px;
+  right: 7%;
+  top: 20%;
+  border-radius: 48% 52% 62% 38% / 43% 40% 60% 57%;
+  background:
+    radial-gradient(circle at 30% 30%, #ffdf36 0 15%, transparent 16%),
+    radial-gradient(circle at 70% 30%, #f05a9d 0 28%, transparent 29%),
+    radial-gradient(circle at 35% 75%, #4769e8 0 30%, transparent 31%),
+    radial-gradient(circle at 75% 75%, #ff7947 0 28%, transparent 29%),
+    #a7d8bd;
+  filter: saturate(1.15);
+  transform: rotate(-15deg);
+  opacity: 0.95;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .intro {
+    min-height: 80vh;
+    padding: 25px 6%;
+  }
+
+  .intro-title {
+    margin-top: 90px;
+  }
+
+  .intro-title h1 {
+    font-size: clamp(52px, 13vw, 90px);
+  }
+
+  .intro-shape {
+    width: 260px;
+    height: 260px;
+    right: -40px;
+    top: 34%;
+    opacity: 0.8;
+  }
+
+  .intro-bottom {
+    gap: 20px;
+    font-size: 8px;
+  }
+
+  .intro-side .design-subtitle {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+}
+
+.project-video-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: #e94d91;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.project-video-link:hover {
+  opacity: 0.6;
+}
